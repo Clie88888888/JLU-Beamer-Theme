@@ -1,0 +1,119 @@
+% !TEX program = xelatex
+\documentclass[aspectratio=169, 11pt]{ctexbeamer}
+
+\usepackage{amsmath, amssymb, bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% 数学公式使用衬线字体
+\usefonttheme[onlymath]{serif}
+
+\usetheme[
+  themeHex  = 184299,
+  lbadge    = jlu-badge.png,
+  logobg    = jlu-logo.pdf,
+  logobg.op = 0.08,
+  mainbg    = jlu-paint-cover.jpg,
+  mainbg.op = 0.28,
+  basebg    = jlu-paint-base.jpg,
+  basebg.op = 0.92,
+]{jlu}
+
+\graphicspath{{./media/}}
+
+\title[吉林大学 Beamer 模板]{吉林大学 Beamer 演示文稿模板}
+\author[汇报人]{汇报人姓名~\texttt{[name@mails.jlu.edu.cn]}}
+\institute{}
+\date{\texttt{2026-12-07}}
+
+\begin{document}
+
+% 封面页
+\maketitle
+
+% 目录页（仅此页显示右侧校徽水印）
+\tocframe[目录]
+
+\section{模板简介}
+
+\begin{frame}{基本说明}
+  本模板为 16:9 宽屏中文 Beamer 模板，使用 \textbf{XeLaTeX} 编译，默认字体为思源黑体。
+
+  \begin{alertblock}{页面类型}
+    \begin{itemize}
+      \item 封面页：\texttt{\textbackslash maketitle}，包含校徽校名、标题、署名与日期；
+      \item 目录页：\texttt{\textbackslash tocframe[目录]}，右侧带浅色校徽水印；
+      \item 章节页与致谢页：通过 \texttt{\textbackslash section} 与 \texttt{\textbackslash thankyouframe} 生成。
+    \end{itemize}
+  \end{alertblock}
+
+  \begin{exampleblock}{编译说明}
+    本地执行 \texttt{latexmk -xelatex main.tex}；在 Overleaf 中点击左上角 Menu，将 Compiler 改为 \textbf{XeLaTeX} 后即可编译。
+  \end{exampleblock}
+\end{frame}
+
+\section{排版示例}
+
+\begin{frame}{公式与分栏}
+  \begin{columns}[T, onlytextwidth]
+    \begin{column}{0.52\textwidth}
+      \begin{block}{目标函数示例}
+        带 $L_2$ 正则化的经验风险最小化形式如下：
+        \[
+          \mathcal{L}(\theta) = \frac{1}{N} \sum_{i=1}^{N} \ell\big(f_\theta(x_i), y_i\big) + \lambda \|\theta\|_2^2
+        \]
+        其中 $\lambda > 0$ 为正则化系数。
+      \end{block}
+
+      \begin{itemize}
+        \item 常规项目符号列表；
+        \item 数学公式通过 \texttt{onlymath} 保持衬线样式；
+        \item 顶栏右侧显示当前页数进度百分比。
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.44\textwidth}
+      \begin{block}{常用主题参数}
+        在导言区 \texttt{\textbackslash usetheme[...]} 中可设置：
+        \begin{itemize}
+          \item \texttt{themeHex}：修改 16 进制主色
+          \item \texttt{rbadge}：添加右上角学院徽标
+          \item \texttt{mainbg.op}：封面背景透明度
+          \item \texttt{logobg.op}：目录页校徽透明度
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section{表格与引用}
+
+\begin{frame}{三线表与参考文献}
+  使用 \texttt{booktabs} 宏包排版标准三线表，并支持常规文献引用\cite{jlu2026}：
+
+  \vspace{0.6em}
+  \begin{table}
+    \centering
+    \begin{tabular}{lccc}
+      \toprule
+      \textbf{方法} & \textbf{准确率 (\%)} & \textbf{延迟 (ms)} & \textbf{显存 (GB)} \\
+      \midrule
+      Baseline         & 84.2 & 32.5 & 6.8 \\
+      w/o Module A     & 88.7 & 26.1 & 5.4 \\
+      \textbf{Ours}    & \textbf{92.6} & \textbf{19.8} & \textbf{4.9} \\
+      \bottomrule
+    \end{tabular}
+    \caption{不同方法在测试集上的性能对比}
+  \end{table}
+
+  \begin{thebibliography}{9}
+    \bibitem{jlu2026}
+    吉林大学学术论文与演示文稿排版参考示例，2026。
+  \end{thebibliography}
+\end{frame}
+
+% 致谢页（不加入目录）
+\thankyouframe[敬请各位老师和同学批评指正]{感谢聆听}
+
+\end{document}

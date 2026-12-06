@@ -1,0 +1,302 @@
+%%
+%% This is file `beamerthemejlu.sty` (Jilin University Beamer Theme)
+%%
+\NeedsTeXFormat{LaTeX2e}
+\def \jlu@date    {2026-12-07}
+\def \jlu@version {v2.0}
+\ProvidesPackage{beamerthemejlu}%
+  [\jlu@date\ \jlu@version Jilin University Beamer Theme]
+
+\mode<presentation>
+
+\DeclareOptionBeamer{themeHex}  {\definecolor{jlu}{HTML}{#1}}
+\DeclareOptionBeamer{lbadge}    {\gdef \jlu@lbadge     {#1}}
+\DeclareOptionBeamer{rbadge}    {\gdef \jlu@rbadge     {#1}}
+\DeclareOptionBeamer{logobg}    {\gdef \jlu@logobg     {#1}}
+\DeclareOptionBeamer{logobg.op} {\gdef \jlu@logobg@op  {#1}}
+\DeclareOptionBeamer{mainbg}    {\gdef \jlu@mainbg     {#1}}
+\DeclareOptionBeamer{mainbg.op} {\gdef \jlu@mainbg@op  {#1}}
+\DeclareOptionBeamer{basebg}    {\gdef \jlu@basebg     {#1}}
+\DeclareOptionBeamer{basebg.op} {\gdef \jlu@basebg@op  {#1}}
+
+% Default: JLU Royal Blue #184299 = RGB(24, 66, 153)
+\ExecuteOptionsBeamer{themeHex=184299, logobg.op=.08, mainbg.op=.28, basebg.op=.92}
+\ProcessOptionsBeamer
+
+% Optional helper to override theme color with RGB triple: \setjlucolor{24,66,153}
+\newcommand{\setjlucolor}[1]{\definecolor{jlu}{RGB}{#1}\usecolortheme[named = jlu]{structure}}
+
+% Source Han Sans / Noto Sans CJK SC (思源黑体) — works on both macOS and Overleaf
+\RequirePackage{iftex}
+\ifXeTeX
+  \IfFontExistsTF{Noto Sans CJK SC}{%
+    \setCJKmainfont[BoldFont={Noto Sans CJK SC Bold}, AutoFakeSlant=0.18]{Noto Sans CJK SC}%
+    \setCJKsansfont[BoldFont={Noto Sans CJK SC Bold}, AutoFakeSlant=0.18]{Noto Sans CJK SC}%
+    \setCJKmonofont[BoldFont={Noto Sans CJK SC Bold}, AutoFakeSlant=0.18]{Noto Sans CJK SC}%
+    \setsansfont[BoldFont={Noto Sans CJK SC Bold}]{Noto Sans CJK SC}%
+  }{%
+    \IfFontExistsTF{Source Han Sans CN}{%
+      \setCJKmainfont[BoldFont={Source Han Sans CN Bold}, AutoFakeSlant=0.18]{Source Han Sans CN}%
+      \setCJKsansfont[BoldFont={Source Han Sans CN Bold}, AutoFakeSlant=0.18]{Source Han Sans CN}%
+      \setCJKmonofont[BoldFont={Source Han Sans CN Bold}, AutoFakeSlant=0.18]{Source Han Sans CN}%
+      \setsansfont[BoldFont={Source Han Sans CN Bold}]{Source Han Sans CN}%
+    }{}%
+  }%
+\fi
+
+\usecolortheme[named = jlu]{structure}
+\useinnertheme{rounded}
+\RequirePackage{tikz}
+
+\newif \ifjlu@section
+\jlu@sectionfalse
+\newif \ifjlu@cover
+\jlu@coverfalse
+\newif \ifjlu@toc
+\jlu@tocfalse
+
+% Exact-coordinate full-page background canvas (100% XeLaTeX/xdvipdfmx safe)
+\usebackgroundtemplate{%
+  \begin{tikzpicture}
+    \useasboundingbox (0,0) rectangle (1\paperwidth,1\paperheight);
+    \ifjlu@cover
+      % Cover background (Dingxin Building real photo post-processed)
+      \ifcsname jlu@mainbg\endcsname
+        \node [inner sep=0pt, opacity=\jlu@mainbg@op]
+          at (0.5\paperwidth, 0.5\paperheight)
+          {\includegraphics[width=\paperwidth, height=\paperheight]{\jlu@mainbg}};
+      \fi
+      % Cover top-left / top-right HD badges
+      \ifcsname jlu@lbadge\endcsname
+        \node [anchor=north west, inner sep=0pt, xshift=1.05em, yshift=-0.95em]
+          at (0, 1\paperheight)
+          {\includegraphics[height=\dimeval{1.95\paperheight/15}]{\jlu@lbadge}};
+      \fi
+      \ifcsname jlu@rbadge\endcsname
+        \node [anchor=north east, inner sep=0pt, xshift=-1.05em, yshift=-0.95em]
+          at (1\paperwidth, 1\paperheight)
+          {\includegraphics[height=\dimeval{1.95\paperheight/15}]{\jlu@rbadge}};
+      \fi
+      % Dual-wave bottom decoration in JLU Blue
+      \fill [jlu!92]
+        (0,0) --++ ({-pi/6*\paperwidth},.36)
+        cos + ({(1/18+pi/12)*\paperwidth},+.36)
+        sin + ({(1/18+pi/12)*\paperwidth},+.36)
+        cos + ({(1/18+pi/12)*\paperwidth},-.36)
+        sin + ({(1/18+pi/12)*\paperwidth},-.36)
+        cos + ({(1/18+pi/12)*\paperwidth},+.36) --
+        (1\paperwidth,0) -- cycle;
+      \fill [jlu!80, opacity=.45]
+        (1\paperwidth,0) -- (0.25\paperwidth,0)
+        .. controls (0.54\paperwidth,0.65cm) and (0.80\paperwidth,1.08cm) ..
+        (1\paperwidth,1.35cm) -- cycle;
+    \else
+      \ifjlu@section
+        % Section divider / Thank-you background
+        \ifcsname jlu@mainbg\endcsname
+          \node [inner sep=0pt, opacity=\jlu@mainbg@op]
+            at (0.5\paperwidth, 0.5\paperheight)
+            {\includegraphics[width=\paperwidth, height=\paperheight]{\jlu@mainbg}};
+        \fi
+        % Section badges cleanly below the top headline bar
+        \ifcsname jlu@lbadge\endcsname
+          \node [anchor=north west, inner sep=0pt, xshift=1.05em, yshift=-4.5ex]
+            at (0, 1\paperheight)
+            {\includegraphics[height=\dimeval{1.85\paperheight/15}]{\jlu@lbadge}};
+        \fi
+        \ifcsname jlu@rbadge\endcsname
+          \node [anchor=north east, inner sep=0pt, xshift=-1.05em, yshift=-4.5ex]
+            at (1\paperwidth, 1\paperheight)
+            {\includegraphics[height=\dimeval{1.85\paperheight/15}]{\jlu@rbadge}};
+        \fi
+      \else
+        % Content & TOC subtle pale JLU-blue watercolor paper wash
+        \ifcsname jlu@basebg\endcsname
+          \node [inner sep=0pt, opacity=\jlu@basebg@op]
+            at (0.5\paperwidth, 0.5\paperheight)
+            {\includegraphics[width=\paperwidth, height=\paperheight]{\jlu@basebg}};
+        \fi
+        % Right-side vector university emblem watermark ONLY on Table of Contents page
+        \ifjlu@toc
+          \ifcsname jlu@logobg\endcsname
+            \node [anchor=east, inner sep=0pt, opacity=\jlu@logobg@op, xshift=-1.4em]
+              at (1\paperwidth, 0.5\paperheight)
+              {\includegraphics[height=.66\paperheight]{\jlu@logobg}};
+          \fi
+        \fi
+      \fi
+    \fi
+  \end{tikzpicture}%
+}
+
+% Title page layout: rounded title bar -> author -> date
+\setbeamertemplate{title page}{%
+  \vbox{}%
+  \vfill
+  \begingroup
+    \centering
+    \begin{beamercolorbox}[sep=10pt,center,rounded=true,shadow=false]{title}
+      \usebeamerfont{title}\bfseries\LARGE\inserttitle\par%
+      \ifx\insertsubtitle\@empty\else%
+        \vskip0.35em%
+        {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\normalsize\insertsubtitle\par}%
+      \fi%
+    \end{beamercolorbox}%
+    \vskip1.6em\par
+    \begin{beamercolorbox}[sep=4pt,center]{author}
+      \usebeamerfont{author}\large\insertauthor
+    \end{beamercolorbox}
+    \ifx\insertinstitute\@empty\else
+      \vskip0.35em\par
+      \begin{beamercolorbox}[sep=2pt,center]{institute}
+        \usebeamerfont{institute}\normalsize\insertinstitute
+      \end{beamercolorbox}
+    \fi
+    \vskip1.3em\par
+    \begin{beamercolorbox}[sep=4pt,center]{date}
+      \usebeamerfont{date}\normalsize\insertdate
+    \end{beamercolorbox}
+  \endgroup
+  \vfill
+  \vspace*{1.1em}
+}
+
+% Clean cover command (plain: no headline/footline)
+\newcommand{\jlumaketitle}{%
+  \begingroup
+  \jlu@covertrue
+  \begin{frame}[plain]
+    \vspace*{1.3em}
+    \titlepage
+  \end{frame}
+  \jlu@coverfalse
+  \endgroup
+}
+\let\jlu@origmaketitle\maketitle
+\renewcommand{\maketitle}{\jlumaketitle}
+
+% Dedicated Table of Contents frame (ONLY slide displaying the circular emblem watermark)
+\newcommand{\tocframe}[1][汇报提纲]{%
+  \begingroup
+  \jlu@toctrue
+  \begin{frame}{#1}
+    \tableofcontents
+  \end{frame}
+  \jlu@tocfalse
+  \endgroup
+}
+
+% Automatic section divider frame with sleek rounded progress bar
+\AtBeginSection[]{%
+  \begingroup
+  \jlu@sectiontrue
+  \begin{frame}
+    \vfill
+    \hspace*{0.2em}{\usebeamerfont{title}\bfseries\Large\color{jlu}\insertsectionhead}\par
+    \vspace{0.55em}
+    \hspace*{0.2em}\begin{tikzpicture}
+      \pgfmathsetlengthmacro{\jlusecprog}{\fpeval{\insertpagenumber/\insertdocumentendpage * 0.68}\linewidth}%
+      \draw [line width=2.4pt, line cap=round, jlu!22]
+        (0,0) -- (0.68\linewidth,0);
+      \draw [line width=2.4pt, line cap=round, jlu!85]
+        (0,0) -- (\jlusecprog,0);
+    \end{tikzpicture}
+    \vfill
+  \end{frame}
+  \jlu@sectionfalse
+  \endgroup
+}
+
+% Dedicated Thank-You closing slide (does NOT pollute \tableofcontents)
+\newcommand{\thankyouframe}[2][]{%
+  \begingroup
+  \jlu@sectiontrue
+  \begin{frame}
+    \vfill
+    \hspace*{0.2em}{\usebeamerfont{title}\bfseries\LARGE\color{jlu}#2}\par
+    \if\relax\detokenize{#1}\relax\else
+      \vspace{0.45em}
+      \hspace*{0.2em}{\large\color{jlu!75}#1}\par
+    \fi
+    \vspace{0.65em}
+    \hspace*{0.2em}\begin{tikzpicture}
+      \draw [line width=2.4pt, line cap=round, jlu!85]
+        (0,0) -- (0.68\linewidth,0);
+    \end{tikzpicture}
+    \vfill
+  \end{frame}
+  \jlu@sectionfalse
+  \endgroup
+}
+
+% Soft translucent blocks
+\setbeamercolor{block title}
+  {use = structure, fg = structure.fg, bg = structure.fg!18!bg}
+\setbeamercolor{block title alerted}
+  {use = alerted text, fg = alerted text.fg, bg = alerted text.fg!18!bg}
+\setbeamercolor{block title example}
+  {use = example text, fg = example text.fg, bg = example text.fg!18!bg}
+\setbeamercolor{block body}{%
+  use = block title, parent = normal text,
+  bg  = block title.bg!45!bg
+}
+\setbeamercolor{block body alerted}{%
+  use = block title alerted, parent = normal text,
+  bg  = block title alerted.bg!45!bg
+}
+\setbeamercolor{block body example}{%
+  use = block title example, parent = normal text,
+  bg  = block title example.bg!45!bg
+}
+\addtobeamertemplate{block begin}
+  {\pgfsetfillopacity{.86}}{\pgfsetfillopacity{1}}
+\addtobeamertemplate{block alerted begin}
+  {\pgfsetfillopacity{.86}}{\pgfsetfillopacity{1}}
+\addtobeamertemplate{block example begin}
+  {\pgfsetfillopacity{.86}}{\pgfsetfillopacity{1}}
+
+% Infolines outer theme with slanted percentage progress bar
+\useoutertheme{infolines}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{title}{parent = author in head/foot}
+\setbeamercolor*{palette primary}
+  {use = structure, fg = black, bg = structure.fg!25!white}
+\setbeamercolor*{palette secondary}
+  {use = structure, fg = white, bg = structure.fg!60!white}
+\setbeamercolor*{palette tertiary}
+  {use = structure, fg = white, bg = structure.fg!92!white}
+
+\setbeamertemplate{headline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.5\paperwidth,ht=2.4ex,dp=1.0ex,right]{section in head/foot}%
+      \usebeamerfont{section in head/foot}\insertsectionhead\hspace*{2ex}%
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.5\paperwidth,ht=2.4ex,dp=1.0ex,left]{subsection in head/foot}%
+      \begin{tikzpicture}[baseline={(0,1.0ex)}]
+        \useasboundingbox (0,0) rectangle (0.5\paperwidth, 3.4ex);
+        \clip (0,0) rectangle (0.5\paperwidth, 3.4ex);
+        \pgfmathsetlengthmacro{\jluprogw}{\fpeval{\insertpagenumber/\insertdocumentendpage * 0.5}\paperwidth}%
+        % Slanted-tip progress bar
+        \fill [jlu!62]
+          (0, 3.4ex) -- (0, 0)
+          [rounded corners=0.7ex] -- (\jluprogw, 0)
+          [rounded corners=0pt] -- ([xshift=2.2ex]\jluprogw, 3.4ex) -- cycle;
+        \ifnum\inteval{2*\insertpagenumber}>\insertdocumentendpage
+          \node [anchor=east, xshift=-0.8ex, text=white, font=\bfseries\scriptsize]
+            at (\jluprogw, 1.7ex)
+            {\inteval{100*\insertpagenumber/\insertdocumentendpage}\%};
+        \else
+          \node [anchor=west, xshift=1.9ex, text=jlu!95, font=\bfseries\scriptsize]
+            at (\jluprogw, 1.7ex)
+            {\inteval{100*\insertpagenumber/\insertdocumentendpage}\%};
+        \fi
+      \end{tikzpicture}%
+    \end{beamercolorbox}%
+  }%
+  \vskip0pt%
+}
+
+\setbeamertemplate{bibliography item}[text]
+\mode<all>
+\endinput
